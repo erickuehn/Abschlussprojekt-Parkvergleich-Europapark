@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom design tokens */
+:root {
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --primary: #0ea5a4;
+  --muted: #64748b;
+  --glass: rgba(255,255,255,0.6);
+  --radius: 0.5rem;
+}
+
+/* Base layer: sensible defaults and accessibility helpers */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* Reduced-motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* Focus outlines for keyboard users */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* Screen-reader only utility */
+  .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+/* Components: reusable UI building blocks */
+@layer components {
+  .container {
+    @apply mx-auto px-4;
+    max-width: 72rem; /* 1152px */
+  }
+
+  .card {
+    @apply bg-white p-6 rounded-lg shadow-sm;
+    border: 1px solid rgba(15, 23, 42, 0.04);
+    border-radius: var(--radius);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium shadow-sm select-none;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, opacity .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn--ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-md font-medium;
+    background: transparent;
+    border: 1px solid rgba(15,23,42,0.06);
+    color: var(--fg);
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-md border;
+    border-color: rgba(15,23,42,0.06);
+    background: white;
+    color: var(--fg);
+  }
+
+  .kbd {
+    @apply inline-block px-2 py-1 text-sm rounded border bg-white;
+    border-color: rgba(15,23,42,0.06);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+  }
+}
+
+/* Utilities: small helpers and animations */
+@layer utilities {
+  .text-muted { color: var(--muted); }
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+    backdrop-filter: blur(6px);
+  }
+
+  .corner-badge {
+    @apply inline-flex items-center justify-center text-xs font-medium px-2 py-1 rounded-full;
+    background: var(--primary);
+    color: white;
+  }
+
+  .fade-in {
+    animation: fadeIn 220ms cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Custom lightweight scrollbar for WebKit browsers */
+  .scroll-y::-webkit-scrollbar { width: 10px; height: 10px; }
+  .scroll-y::-webkit-scrollbar-track { background: transparent; }
+  .scroll-y::-webkit-scrollbar-thumb {
+    background: rgba(15,23,42,0.08);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}

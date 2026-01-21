@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Park‑Check — Eintrittspreise</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="max-w-6xl mx-auto p-6">
+    <h1 class="text-4xl font-extrabold">Park‑Check</h1>
+    <p class="mt-2 text-slate-600">Vergleich der Eintrittspreise: Europa‑Park · Phantasialand · Plopsaland DE</p>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-6">
+    <section class="grid gap-6 sm:grid-cols-3">
+      <article class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">Europa‑Park (Rust)</h2>
+        <p class="mt-2 text-sm text-slate-600">Erwachsene: ≈ 55–73 €</p>
+        <p class="text-sm text-slate-600">Kinder: rabattierte Tickets, je nach Alter</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-700">Preisniveau: Hoch</span>
+          <span class="px-3 py-1 bg-red-100 text-red-700 text-sm rounded-full">Teuer</span>
+        </div>
+      </article>
+
+      <article class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">Phantasialand (Brühl)</h2>
+        <p class="mt-2 text-sm text-slate-600">Erwachsene: ≈ 57–68 €</p>
+        <p class="text-sm text-slate-600">Kinder‑Tarife variabel</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-700">Preisniveau: Mittel</span>
+          <span class="px-3 py-1 bg-amber-100 text-amber-700 text-sm rounded-full">Mittel</span>
+        </div>
+      </article>
+
+      <article class="bg-white p-5 rounded-xl shadow">
+        <h2 class="text-lg font-semibold">Plopsaland DE (Haßloch)</h2>
+        <p class="mt-2 text-sm text-slate-600">Tageskarte: ≈ 44–54 €</p>
+        <p class="text-sm text-slate-600">Kinder unter ~85 cm häufig frei</p>
+        <div class="mt-4 flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-700">Preisniveau: Niedrig</span>
+          <span class="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">Günstig</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h3 class="text-lg font-semibold mb-3">Kurzvergleich — Eintritt (Erwachsene)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm table-auto">
+          <thead>
+            <tr class="text-left text-slate-600">
+              <th class="px-4 py-2">Park</th>
+              <th class="px-4 py-2">Preisspanne</th>
+              <th class="px-4 py-2">Einschätzung</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t">
+              <td class="px-4 py-3">Europa‑Park</td>
+              <td class="px-4 py-3">≈ 55–73 €</td>
+              <td class="px-4 py-3">Größtes Angebot → höherer Preis</td>
+            </tr>
+            <tr class="border-t bg-slate-50">
+              <td class="px-4 py-3">Phantasialand</td>
+              <td class="px-4 py-3">≈ 57–68 €</td>
+              <td class="px-4 py-3">Thematisch stark, mittleres Preisniveau</td>
+            </tr>
+            <tr class="border-t">
+              <td class="px-4 py-3">Plopsaland DE</td>
+              <td class="px-4 py-3">≈ 44–54 €</td>
+              <td class="px-4 py-3">Günstigste Option, familienorientiert</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h3 class="text-lg font-semibold mb-3">Fazit</h3>
+      <ul class="list-disc pl-5 text-slate-700">
+        <li>Günstigster Park: Plopsaland Deutschland.</li>
+        <li>Europa‑Park: größtes Angebot, entsprechend teurer.</li>
+        <li>Phantasialand: gutes Preis-Leistungs-Verhältnis bei starker Thematisierung.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto p-6 text-xs text-slate-500">
+    Preise: Richtwerte, saison- und datumsabhängig. Quellen: Park-Websites / Zusammenstellung.
+  </footer>
+</body>
+</html>
